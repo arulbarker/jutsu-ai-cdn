@@ -1,2 +1,25 @@
 # jutsu-ai-cdn
-CDN assets for Jutsu AI (auto-generated)
+
+Auto-generated CDN assets for the Jutsu AI Canvas deployment.
+
+Source of truth: a private repository.
+Built by `scripts/build-cdn.mjs` in that repo. Do not edit files here by hand —
+changes will be overwritten on the next build.
+
+Files:
+- `bundle-classic.js` — concatenated inline classic <script> blocks
+- `bundle-module.js` — inline type="module" script (Firebase + main app)
+- `styles.css` — extracted <style> contents
+- `body.html` — <body> innerHTML (app structure: tab panels, login, modals)
+- `bootstrap.js` — runtime loader chained by the Canvas shell HTML
+
+Served via jsDelivr at:
+```
+https://cdn.jsdelivr.net/gh/arulbarker/jutsu-ai-cdn@main/<file>
+```
+
+Canvas shell references the `@main` branch URL and stays stable across
+releases — paste once. Build pipeline purges jsDelivr cache after each push
+so updates propagate within seconds.
+
+Last build: 2026-12-30T06:40:04.180Z
