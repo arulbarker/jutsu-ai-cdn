@@ -137,9 +137,9 @@
                         <i class="fas fa-users"></i>
                         <span class="btn-text">Foto Keluarga</span>
                     </button>
-                    <button data-tab="food-selfie" class="main-tab-btn">
-                        <i class="fas fa-utensils"></i>
-                        <span class="btn-text">Food Selfie</span>
+                    <button data-tab="food-ramadan" class="main-tab-btn">
+                        <i class="fas fa-moon"></i>
+                        <span class="btn-text">Tema Ramadan</span>
                     </button>
                     <button data-tab="umrah-haji" class="main-tab-btn">
                         <i class="fas fa-kaaba"></i>
@@ -252,9 +252,9 @@
                         <i class="fas fa-user-tie"></i>
                         <span class="btn-text">Pose Fashion</span>
                     </button>
-<button data-tab="food-ramadan" class="main-tab-btn hidden">
-                        <i class="fas fa-moon"></i>
-                        <span class="btn-text">Tema Ramadan</span>
+<button data-tab="food-selfie" class="main-tab-btn">
+                        <i class="fas fa-utensils"></i>
+                        <span class="btn-text">Food Selfie</span>
                     </button>
 <button data-tab="product-review" class="main-tab-btn">
                         <i class="fas fa-star-half-alt"></i>
@@ -3905,8 +3905,8 @@
                             <i class="fas fa-users text-white text-2xl"></i>
                         </div>
                         <div class="flex flex-col items-start">
-                            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text" style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); -webkit-background-clip: text; background-clip: text;">
-                                Family Photo Generator
+                            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text" style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); -webkit-background-clip: text; background-clip: text;" data-i18n="fam.h1">
+                                Foto Keluarga
                             </h1>
                             <span class="text-xs font-semibold px-3 py-1 rounded-full mt-1" style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); color: white;">✨ AI Powered</span>
                         </div>
@@ -3916,7 +3916,7 @@
                     </p>
                     <div class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl border-2 shadow-sm" style="border-color: #14b8a6; background: linear-gradient(135deg, #ccfbf1 0%, #f0fdfa 100%);">
                         <i class="fas fa-bolt" style="color: #14b8a6;"></i>
-                        <span class="text-sm font-medium" style="color: #0d9488;" data-i18n="fam.speed-tip">Generate 6 foto sekaligus dalam hitungan detik</span>
+                        <span class="text-sm font-medium" style="color: #0d9488;" data-i18n="fam.speed-tip">Bisa membuat sampai 10 foto sekaligus</span>
                     </div>
                 </header>
 
@@ -3931,6 +3931,7 @@
                                         </div>
                                         <h3 class="text-lg font-bold text-gray-800" data-i18n="fam.step1">Unggah Foto Keluarga</h3>
                                     </div>
+                                    <p class="text-sm text-gray-600 mb-4 leading-relaxed" data-i18n="fam.photo-hint">Boleh satu foto berisi semua orang, boleh juga foto terpisah. Ada yang tidak hadir? Tambahkan fotonya di kotak lain.</p>
                                     <div id="family-file-input-area" class="flex flex-wrap gap-4">
                                         <div class="file-input-wrapper">
                                             <input type="file" accept="image/*" class="file-input" data-index="0">
@@ -4130,7 +4131,7 @@
                                     <i class="fas fa-images text-6xl" style="color: #14b8a6;"></i>
                                 </div>
                                 <h3 class="font-bold text-2xl mb-3" style="color: #0d9488;" data-i18n="fam.empty-title">Hasil Foto Keluarga Anda</h3>
-                                <p class="text-gray-500 text-base max-w-md" data-i18n="fam.empty-hint">Unggah foto keluarga dan pilih tema favorit. Hasil 6 foto akan muncul di sini dengan kualitas profesional.</p>
+                                <p class="text-gray-500 text-base max-w-md" data-i18n="fam.empty-hint">Unggah foto keluarga dan pilih tema favorit. Hasil foto akan muncul di sini dengan kualitas profesional.</p>
                             </div>
                         </div>
                     </div>
@@ -4529,13 +4530,13 @@
                                     </div>
                                 </div>
                                 <div class="mt-8 text-center">
-                                    <span class="text-xl font-bold text-green-600 block">Generating Food Photos...</span>
-                                    <p class="text-sm text-gray-500 mt-2">Please wait, this may take a moment</p>
+                                    <span class="text-xl font-bold text-green-600 block" data-i18n="fs.loading-title">Membuat foto makanan...</span>
+                                    <p class="text-sm text-gray-500 mt-2" data-i18n="fs.loading-wait">Mohon tunggu sebentar</p>
                                 </div>
                                 <!-- Progress Bar -->
                                 <div class="w-full max-w-md mt-6">
                                     <div class="flex justify-between items-center mb-2">
-                                        <span class="text-sm font-medium text-gray-600">Progress</span>
+                                        <span class="text-sm font-medium text-gray-600" data-i18n="fs.progress">Progres</span>
                                         <span id="food-selfie-progress-text" class="text-sm font-bold text-green-600">0/6</span>
                                     </div>
                                     <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden shadow-inner">
@@ -4549,11 +4550,11 @@
                             <div id="food-selfie-results-header" class="hidden mb-6 flex items-center justify-between">
                                 <h3 class="text-xl font-bold text-green-600">
                                     <i class="fas fa-check-circle mr-2"></i>
-                                    <span id="food-selfie-result-count">6</span> Photos Generated!
+                                    <span id="food-selfie-result-count">6</span> <span data-i18n="fs.results-unit">Foto Makanan Berhasil Dibuat!</span>
                                 </h3>
                                 <button id="food-selfie-download-all-btn" class="px-6 py-2 rounded-lg flex items-center gap-2 font-semibold text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all bg-gradient-to-r from-green-600 to-emerald-600">
                                     <i class="fas fa-download"></i>
-                                    Download All
+                                    <span data-i18n="common.download-all">Download Semua</span>
                                 </button>
                             </div>
 
@@ -4850,13 +4851,13 @@
                                     </div>
                                 </div>
                                 <div class="mt-8 text-center">
-                                    <span class="text-xl font-bold text-green-600 block">Generating Food Photos...</span>
-                                    <p class="text-sm text-gray-500 mt-2">Please wait, this may take a moment</p>
+                                    <span class="text-xl font-bold text-green-600 block" data-i18n="fs.loading-title">Membuat foto makanan...</span>
+                                    <p class="text-sm text-gray-500 mt-2" data-i18n="fs.loading-wait">Mohon tunggu sebentar</p>
                                 </div>
                                 <!-- Progress Bar -->
                                 <div class="w-full max-w-md mt-6">
                                     <div class="flex justify-between items-center mb-2">
-                                        <span class="text-sm font-medium text-gray-600">Progress</span>
+                                        <span class="text-sm font-medium text-gray-600" data-i18n="fs.progress">Progres</span>
                                         <span id="food-ramadan-progress-text" class="text-sm font-bold text-green-600">0/6</span>
                                     </div>
                                     <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden shadow-inner">
@@ -4870,11 +4871,11 @@
                             <div id="food-ramadan-results-header" class="hidden mb-6 flex items-center justify-between">
                                 <h3 class="text-xl font-bold text-green-600">
                                     <i class="fas fa-check-circle mr-2"></i>
-                                    <span id="food-ramadan-result-count">6</span> Photos Generated!
+                                    <span id="food-ramadan-result-count">6</span> <span data-i18n="fs.results-unit">Foto Makanan Berhasil Dibuat!</span>
                                 </h3>
                                 <button id="food-ramadan-download-all-btn" class="px-6 py-2 rounded-lg flex items-center gap-2 font-semibold text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all bg-gradient-to-r from-green-600 to-emerald-600">
                                     <i class="fas fa-download"></i>
-                                    Download All
+                                    <span data-i18n="common.download-all">Download Semua</span>
                                 </button>
                             </div>
 
@@ -8437,12 +8438,12 @@
                                 <span data-i18n="restore.mode">Restoration Mode</span>
                             </h3>
                             <select id="pr-mode-select" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition-all">
-                                <option value="old-photo">Old Photo Restoration (Foto Lama)</option>
-                                <option value="damaged">Damaged Photo Repair (Foto Rusak)</option>
-                                <option value="colorize">Colorize B&W (Warnai Hitam-Putih)</option>
-                                <option value="enhance">Quality Enhancement (Tingkatkan Kualitas)</option>
-                                <option value="deblur">Deblur & Sharpen (Hilangkan Blur)</option>
-                                <option value="denoise">Denoise (Hilangkan Noise)</option>
+                                <option value="old-photo" data-i18n="restore.opt-old">Foto Lama</option>
+                                <option value="damaged" data-i18n="restore.opt-damaged">Foto Rusak atau Sobek</option>
+                                <option value="colorize" data-i18n="restore.opt-colorize">Warnai Foto Hitam-Putih</option>
+                                <option value="enhance" data-i18n="restore.opt-enhance">Tingkatkan Kualitas</option>
+                                <option value="deblur" data-i18n="restore.opt-deblur">Hilangkan Blur</option>
+                                <option value="denoise" data-i18n="restore.opt-denoise">Hilangkan Bintik (Noise)</option>
                             </select>
                             <p class="text-xs text-gray-500 mt-2">💡 Pilih jenis restorasi sesuai kondisi foto</p>
                         </div>
@@ -8456,15 +8457,15 @@
                             <div class="grid grid-cols-3 gap-2">
                                 <button class="pr-intensity-btn active" data-intensity="light">
                                     <i class="fas fa-circle-half-stroke"></i>
-                                    <span>Light</span>
+                                    <span data-i18n="restore.level-light">Ringan</span>
                                 </button>
                                 <button class="pr-intensity-btn" data-intensity="medium">
                                     <i class="fas fa-circle"></i>
-                                    <span>Medium</span>
+                                    <span data-i18n="restore.level-medium">Sedang</span>
                                 </button>
                                 <button class="pr-intensity-btn" data-intensity="strong">
                                     <i class="fas fa-circle-dot"></i>
-                                    <span>Strong</span>
+                                    <span data-i18n="restore.level-strong">Kuat</span>
                                 </button>
                             </div>
                             <p class="text-xs text-gray-500 mt-3">🎚️ Intensitas restorasi yang akan diterapkan</p>
@@ -8481,7 +8482,7 @@
                                 <button class="pr-ratio-btn" data-ratio="1:1">1:1</button>
                                 <button class="pr-ratio-btn" data-ratio="4:3">4:3</button>
                             </div>
-                            <p class="text-xs text-gray-500 mt-2">📐 Tetap original atau crop ke ratio tertentu</p>
+                            <p class="text-xs text-gray-500 mt-2" data-i18n="restore.ratio-hint">Pakai ukuran asli atau potong ke rasio tertentu</p>
                         </div>
 
                         <!-- Jumlah Generate -->
@@ -8525,18 +8526,18 @@
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
                                 <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-4 rounded-xl border border-amber-200">
                                     <i class="fas fa-image text-3xl text-amber-600 mb-2"></i>
-                                    <p class="text-sm font-semibold text-gray-700">Old Photos</p>
-                                    <p class="text-xs text-gray-500">Restore vintage</p>
+                                    <p class="text-sm font-semibold text-gray-700" data-i18n="restore.tile-old">Foto Lama</p>
+                                    <p class="text-xs text-gray-500" data-i18n="restore.tile-old-sub">Pulihkan foto jadul</p>
                                 </div>
                                 <div class="bg-gradient-to-br from-orange-50 to-amber-50 p-4 rounded-xl border border-orange-200">
                                     <i class="fas fa-band-aid text-3xl text-orange-600 mb-2"></i>
-                                    <p class="text-sm font-semibold text-gray-700">Repair Damage</p>
-                                    <p class="text-xs text-gray-500">Fix scratches</p>
+                                    <p class="text-sm font-semibold text-gray-700" data-i18n="restore.tile-damage">Foto Rusak</p>
+                                    <p class="text-xs text-gray-500" data-i18n="restore.tile-damage-sub">Hilangkan goresan</p>
                                 </div>
                                 <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-4 rounded-xl border border-amber-200">
                                     <i class="fas fa-palette text-3xl text-amber-600 mb-2"></i>
-                                    <p class="text-sm font-semibold text-gray-700">Colorize B&W</p>
-                                    <p class="text-xs text-gray-500">Add colors</p>
+                                    <p class="text-sm font-semibold text-gray-700" data-i18n="restore.tile-color">Foto Hitam-Putih</p>
+                                    <p class="text-xs text-gray-500" data-i18n="restore.tile-color-sub">Beri warna alami</p>
                                 </div>
                             </div>
                         </div>
@@ -8550,14 +8551,14 @@
                             <div class="w-full bg-gray-200 rounded-full h-3 mb-4 overflow-hidden">
                                 <div id="pr-progress-bar" class="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-600 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
-                            <p class="text-gray-600 font-semibold" id="pr-progress-text">0/2 completed</p>
+                            <p class="text-gray-600 font-semibold" id="pr-progress-text" data-i18n="restore.progress-start">Mohon tunggu sebentar</p>
                         </div>
 
                         <!-- Error Message -->
                         <div id="pr-error-message" class="hidden bg-red-50 border-2 border-red-200 rounded-xl p-4 flex items-start gap-3">
                             <i class="fas fa-exclamation-circle text-red-500 text-xl mt-1"></i>
                             <div class="flex-1">
-                                <h4 class="font-bold text-red-800 mb-1">Restoration Error</h4>
+                                <h4 class="font-bold text-red-800 mb-1" data-i18n="restore.error-title">Perbaikan Gagal</h4>
                                 <p class="text-red-600 text-sm" id="pr-error-text"></p>
                             </div>
                             <button onclick="this.closest('#pr-error-message').classList.add('hidden')" class="text-red-400 hover:text-red-600">
@@ -8583,15 +8584,15 @@
                         <div id="pr-comparison-section" class="hidden bg-white rounded-2xl shadow-xl p-6 border-2 border-amber-200">
                             <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">
                                 <i class="fas fa-repeat text-amber-600 mr-2"></i>
-                                Before & After Comparison
+                                <span data-i18n="restore.compare">Perbandingan Sebelum &amp; Sesudah</span>
                             </h3>
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
-                                    <p class="text-sm font-semibold text-gray-600 mb-2 text-center">Before</p>
+                                    <p class="text-sm font-semibold text-gray-600 mb-2 text-center" data-i18n="restore.before">Sebelum</p>
                                     <img id="pr-comparison-before" class="w-full rounded-lg border-2 border-gray-300">
                                 </div>
                                 <div>
-                                    <p class="text-sm font-semibold text-gray-600 mb-2 text-center">After (Result 1)</p>
+                                    <p class="text-sm font-semibold text-gray-600 mb-2 text-center" data-i18n="restore.after">Sesudah (Hasil 1)</p>
                                     <img id="pr-comparison-after" class="w-full rounded-lg border-2 border-amber-500">
                                 </div>
                             </div>
@@ -8603,7 +8604,7 @@
                 <div class="mt-10 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 rounded-2xl p-8 border-2 border-amber-200">
                     <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
                         <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
-                        Photo Restoration Tips
+                        <span data-i18n="restore.tips-title">Tips Restorasi Foto</span>
                     </h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="bg-white p-4 rounded-xl shadow-md">
@@ -8611,7 +8612,7 @@
                                 <div class="bg-amber-500 p-3 rounded-lg">
                                     <i class="fas fa-image text-white text-xl"></i>
                                 </div>
-                                <h4 class="font-bold text-gray-800">Photo Quality</h4>
+                                <h4 class="font-bold text-gray-800" data-i18n="restore.tip-quality">Kualitas Foto</h4>
                             </div>
                             <p class="text-sm text-gray-600">Upload foto dengan resolusi setinggi mungkin untuk hasil restorasi yang lebih baik</p>
                         </div>
@@ -8620,9 +8621,9 @@
                                 <div class="bg-orange-500 p-3 rounded-lg">
                                     <i class="fas fa-sliders text-white text-xl"></i>
                                 </div>
-                                <h4 class="font-bold text-gray-800">Right Mode</h4>
+                                <h4 class="font-bold text-gray-800" data-i18n="restore.tip-mode">Jenis yang Tepat</h4>
                             </div>
-                            <p class="text-sm text-gray-600">Pilih restoration mode yang sesuai dengan kondisi foto untuk hasil optimal</p>
+                            <p class="text-sm text-gray-600" data-i18n="restore.tip-mode-sub">Pilih jenis perbaikan yang sesuai dengan kondisi foto supaya hasilnya maksimal</p>
                         </div>
                         <div class="bg-white p-4 rounded-xl shadow-md">
                             <div class="flex items-center gap-3 mb-3">
@@ -10636,11 +10637,11 @@
                     <div id="maternity-loading-indicator" class="hidden">
                         <div class="bg-white p-8 rounded-xl shadow-lg text-center">
                             <div class="inline-block animate-spin rounded-full h-16 w-16 border-b-4 border-rose-500 mb-4"></div>
-                            <p class="text-lg text-gray-700 font-semibold" id="maternity-loading-text">Generating 1/6...</p>
+                            <p class="text-lg text-gray-700 font-semibold" id="maternity-loading-text" data-i18n="mt.loading">Membuat foto maternity...</p>
                             <div class="mt-4 w-full bg-gray-200 rounded-full h-3 overflow-hidden">
                                 <div id="maternity-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-pink-500 transition-all duration-300" style="width: 0%"></div>
                             </div>
-                            <p class="text-sm text-gray-500 mt-2" id="maternity-progress-text">0/6 completed</p>
+                            <p class="text-sm text-gray-500 mt-2" id="maternity-progress-text" data-i18n="fs.loading-wait">Mohon tunggu sebentar</p>
                         </div>
                     </div>
 
@@ -10835,7 +10836,7 @@
                             <!-- Progress Bar -->
                             <div id="wedding-progress-container" class="mb-8">
                                 <div class="flex items-center justify-between mb-2">
-                                    <span class="text-sm font-medium text-gray-700" id="wedding-progress-text">Generating 0/7...</span>
+                                    <span class="text-sm font-medium text-gray-700" id="wedding-progress-text" data-i18n="fs.loading-wait">Mohon tunggu sebentar</span>
                                     <span class="text-sm font-medium text-gray-700" id="wedding-progress-percentage">0%</span>
                                 </div>
                                 <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
@@ -11901,7 +11902,7 @@
                                         <div class="w-full bg-gray-200 rounded-full h-2.5">
                                             <div id="graduation-progress-bar" class="h-2.5 rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(135deg, #1e3a70 0%, #ec4899 100%);"></div>
                                         </div>
-                                        <p class="text-xs text-gray-500 text-center mt-2" id="graduation-progress-text">0/6 completed</p>
+                                        <p class="text-xs text-gray-500 text-center mt-2" id="graduation-progress-text" data-i18n="fs.loading-wait">Mohon tunggu sebentar</p>
                                     </div>
                                 </div>
                             </div>
@@ -14055,7 +14056,7 @@
                                         <div class="flex items-start gap-3">
                                             <i class="fab fa-linkedin text-2xl text-blue-600 mt-1"></i>
                                             <div class="text-left">
-                                                <h4 class="font-bold text-sm text-gray-800">LinkedIn Ready</h4>
+                                                <h4 class="font-bold text-sm text-gray-800" data-i18n="hs.ready-linkedin">Siap untuk LinkedIn</h4>
                                                 <p class="text-xs text-gray-600 mt-1">Perfect untuk profil profesional Anda</p>
                                             </div>
                                         </div>
@@ -14064,7 +14065,7 @@
                                         <div class="flex items-start gap-3">
                                             <i class="fas fa-briefcase text-2xl text-green-600 mt-1"></i>
                                             <div class="text-left">
-                                                <h4 class="font-bold text-sm text-gray-800">Business Ready</h4>
+                                                <h4 class="font-bold text-sm text-gray-800" data-i18n="hs.ready-business">Siap untuk Lamaran Kerja</h4>
                                                 <p class="text-xs text-gray-600 mt-1">Siap untuk CV dan portfolio</p>
                                             </div>
                                         </div>
@@ -14073,7 +14074,7 @@
                                         <div class="flex items-start gap-3">
                                             <i class="fas fa-globe text-2xl text-green-600 mt-1"></i>
                                             <div class="text-left">
-                                                <h4 class="font-bold text-sm text-gray-800">Website Ready</h4>
+                                                <h4 class="font-bold text-sm text-gray-800" data-i18n="hs.ready-website">Siap untuk Website</h4>
                                                 <p class="text-xs text-gray-600 mt-1">Untuk profil tim dan company</p>
                                             </div>
                                         </div>
@@ -14636,7 +14637,7 @@
                                         <div class="flex flex-col items-center gap-2">
                                             <i class="fas fa-cloud-upload-alt text-4xl" style="color: var(--merek-600, #1e3a70);"></i>
                                             <span class="font-semibold" style="color: var(--merek-700, #162c57);" data-i18n="kl.click-upload">Klik untuk upload foto</span>
-                                            <span class="text-xs text-gray-500" data-i18n="kl.upload-hint">Wajah keluarga akan dimasukkan ke kartu (1-5 foto)</span>
+                                            <span class="text-xs text-gray-500" data-i18n="kl.upload-hint">Semua orang di foto akan masuk ke kartu (1-5 foto)</span>
                                             <span class="text-xs font-medium" style="color: var(--merek-600, #1e3a70);" id="lebaran-photo-count">0/5 foto</span>
                                         </div>
                                         <input type="file" id="lebaran-photo-upload" class="hidden" accept="image/png, image/jpeg, image/webp, image/heic, .heic" multiple>

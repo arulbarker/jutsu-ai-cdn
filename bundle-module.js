@@ -719,6 +719,25 @@ document.addEventListener('DOMContentLoaded', () => {
         // Saat user bilang "rilis" untuk versi baru: prepend entry baru di sini, geser yang lain ke bawah, drop entry ke-4.
         const RELEASES = [
             {
+                version: '101',
+                dateId: 'Desember 2026',
+                dateEn: 'December 2026',
+                badgeKey: 'modal.fix-v101-badge',
+                badgeText: 'Update v101',
+                gradient: 'linear-gradient(135deg,#7c3aed,#2563eb)',
+                borderColor: '#7c3aed',
+                icon: 'fa-list-ul',
+                iconColor: '#a78bfa',
+                items: [
+                    {
+                        titleKey: 'modal.fix-v101-title-vo-list',
+                        titleText: 'Voice Over: Semua Suara Langsung Terlihat di HP',
+                        bodyKey: 'modal.fix-v101-body-vo-list',
+                        bodyText: 'Di HP, daftar Pilih Suara kini menampilkan semua suara sekaligus tanpa perlu digeser di dalam kotak kecil. Cukup gulir halaman seperti biasa lalu ketuk suara yang kamu mau.'
+                    }
+                ]
+            },
+            {
                 version: '100',
                 dateId: 'Desember 2026',
                 dateEn: 'December 2026',
@@ -5531,6 +5550,16 @@ IMPORTANT: Generate a brand new photo of this person in the specified pose. Keep
 
     })();
 
+    window.__aturanJumlahOrang = function (jumlahFoto) {
+        return `PEOPLE COUNT (ABSOLUTELY CRITICAL - MOST IMPORTANT RULE):
+- There ${jumlahFoto === 1 ? 'is 1 uploaded photo' : `are ${jumlahFoto} uploaded photos`} of people. One photo may contain ONE person or a WHOLE GROUP, so the photo count is NOT the people count
+- FIRST count every real person in each photo: adults, children and babies, including people at the edges or partly hidden behind others
+- If the same person appears in more than one photo, show that person only ONCE
+- The result MUST contain exactly that total: nobody missing, nobody duplicated, and DO NOT add anyone who is not in the photos
+- Ignore faces on posters, framed pictures or screens, and strangers far in the background
+- Keep each person's age, gender and relative body height as in the photos`;
+    };
+
     // --- FAMILY PHOTO LOGIC ---
     (function() {
         const apiKey = "";
@@ -5624,7 +5653,7 @@ IMPORTANT: Generate a brand new photo of this person in the specified pose. Keep
         }
 
         function updateGenerateBtn() {
-            if (generateBtn) generateBtn.disabled = photos.filter(Boolean).length < 2;
+            if (generateBtn) generateBtn.disabled = !photos.some(Boolean);
         }
 
         function handleFileChange(e) {
@@ -5757,41 +5786,15 @@ IMPORTANT: Generate a brand new photo of this person in the specified pose. Keep
             });
         }
 
-        if (generateBtn) {
-            generateBtn.addEventListener('click', async () => {
-                if (generateBtn.disabled) return;
+        function susunPartsKeluarga(finalTheme, uploadedFiles) {
+            let promptText;
+            const parts = [];
 
-                const uploadedFiles = photos.map((p, i) => ({ base64: p, mimeType: photoMimeTypes[i] })).filter(f => f.base64);
+            if (customBackgroundData) {
+                // With custom background - composite mode for ultra-realism
+                const base64Background = customBackgroundData.split(',')[1];
 
-                // Check for custom theme or selected theme
-                const customTheme = customThemeInput ? customThemeInput.value.trim() : '';
-                const activeThemeBtn = contentFamily ? contentFamily.querySelector('.theme-btn.active') : null;
-
-                let finalTheme = '';
-                if (customTheme) {
-                    finalTheme = customTheme;
-                } else if (activeThemeBtn) {
-                    finalTheme = activeThemeBtn.dataset.theme;
-                } else {
-                    familyShowModal('Silakan pilih tema atau tulis tema custom terlebih dahulu.');
-                    return;
-                }
-
-                const originalBtnHTML = generateBtn.innerHTML;
-                generateBtn.disabled = true;
-                generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Membuat Foto Keluarga...';
-                generatedImages = [];
-                currentTheme = finalTheme;
-
-                // Build ultra-natural prompt FIRST before any DOM changes
-                let promptText;
-                const parts = [];
-
-                if (customBackgroundData) {
-                    // With custom background - composite mode for ultra-realism
-                    const base64Background = customBackgroundData.split(',')[1];
-
-                    promptText = `CRITICAL: Create an EXTREMELY PHOTOREALISTIC family photo that looks 100% NATURAL and REAL, NOT AI-GENERATED.
+                promptText = `CRITICAL: Create an EXTREMELY PHOTOREALISTIC family photo that looks 100% NATURAL and REAL, NOT AI-GENERATED.
 
 TASK: Seamlessly composite ALL people from ALL uploaded photos into the background location from the last image.
 
@@ -5805,12 +5808,9 @@ ULTRA-NATURAL REQUIREMENTS (MOST IMPORTANT):
 ✓ Genuine shadows and highlights matching the environment
 ✓ Realistic clothing wrinkles and fabric behavior
 
-PEOPLE COUNT & IDENTITY (ABSOLUTELY CRITICAL - MOST IMPORTANT RULE):
-- ONLY use people from the uploaded photos - DO NOT add any other people
-- Number of people in result MUST EXACTLY MATCH the number of uploaded photos (${uploadedFiles.length} people ONLY)
-- If ${uploadedFiles.length} photos uploaded = ${uploadedFiles.length} people in result (NO MORE, NO LESS)
-- DO NOT generate children, babies, or additional family members if they are not in the uploaded photos
-- ONLY the people whose photos were uploaded should appear in the final image
+${window.__aturanJumlahOrang(uploadedFiles.length)}
+
+IDENTITY (ABSOLUTELY CRITICAL):
 - Keep EVERY person's face, features, skin tone, hair EXACTLY identical to their original photo
 - Preserve each person's unique characteristics: facial structure, expressions, eye color, etc.
 - No face morphing or blending - each person must be 100% recognizable
@@ -5862,15 +5862,15 @@ FINAL CHECK - Must appear as:
 
 The result MUST be so realistic that NO ONE can tell it's AI-generated!`;
 
-                    parts.push({ text: promptText });
-                    parts.push({ inlineData: { mimeType: 'image/jpeg', data: base64Background } });
-                    uploadedFiles.forEach(file => {
-                        parts.push({ inlineData: { mimeType: file.mimeType, data: file.base64 } });
-                    });
+                parts.push({ text: promptText });
+                uploadedFiles.forEach(file => {
+                    parts.push({ inlineData: { mimeType: file.mimeType, data: file.base64 } });
+                });
+                parts.push({ inlineData: { mimeType: 'image/jpeg', data: base64Background } });
 
-                } else {
-                    // Without background - AI-generated scene (ultra-natural)
-                    promptText = `CRITICAL: Create an EXTREMELY PHOTOREALISTIC family photo that looks 100% NATURAL and REAL, NOT AI-GENERATED.
+            } else {
+                // Without background - AI-generated scene (ultra-natural)
+                promptText = `CRITICAL: Create an EXTREMELY PHOTOREALISTIC family photo that looks 100% NATURAL and REAL, NOT AI-GENERATED.
 
 SCENE: ${finalTheme}
 
@@ -5884,12 +5884,9 @@ ULTRA-NATURAL REQUIREMENTS (MOST IMPORTANT):
 ✓ Authentic shadows, reflections, and light interaction with surfaces
 ✓ Realistic clothing with natural wrinkles, textures, and how fabric actually drapes
 
-PEOPLE COUNT & IDENTITY (ABSOLUTELY CRITICAL - MOST IMPORTANT RULE):
-- ONLY use people from the uploaded photos - DO NOT add any other people
-- Number of people in result MUST EXACTLY MATCH the number of uploaded photos (${uploadedFiles.length} people ONLY)
-- If ${uploadedFiles.length} photos uploaded = ${uploadedFiles.length} people in result (NO MORE, NO LESS)
-- DO NOT generate children, babies, or additional family members if they are not in the uploaded photos
-- ONLY the people whose photos were uploaded should appear in the final image
+${window.__aturanJumlahOrang(uploadedFiles.length)}
+
+IDENTITY (ABSOLUTELY CRITICAL):
 - Keep EVERY person's face, features, skin tone, hair, body type EXACTLY identical to their original photo
 - Preserve each person's unique characteristics completely
 - Each person must be 100% recognizable as themselves
@@ -5954,11 +5951,41 @@ FINAL VERIFICATION - Photo must appear as:
 
 The result MUST fool even professional photographers - it should be IMPOSSIBLE to detect it's AI-generated!`;
 
-                    parts.push({ text: promptText });
-                    uploadedFiles.forEach(file => {
-                        parts.push({ inlineData: { mimeType: file.mimeType, data: file.base64 } });
-                    });
+                parts.push({ text: promptText });
+                uploadedFiles.forEach(file => {
+                    parts.push({ inlineData: { mimeType: file.mimeType, data: file.base64 } });
+                });
+            }
+            return parts;
+        }
+
+        if (generateBtn) {
+            generateBtn.addEventListener('click', async () => {
+                if (generateBtn.disabled) return;
+
+                const uploadedFiles = photos.map((p, i) => ({ base64: p, mimeType: photoMimeTypes[i] })).filter(f => f.base64);
+
+                // Check for custom theme or selected theme
+                const customTheme = customThemeInput ? customThemeInput.value.trim() : '';
+                const activeThemeBtn = contentFamily ? contentFamily.querySelector('.theme-btn.active') : null;
+
+                let finalTheme = '';
+                if (customTheme) {
+                    finalTheme = customTheme;
+                } else if (activeThemeBtn) {
+                    finalTheme = activeThemeBtn.dataset.theme;
+                } else {
+                    familyShowModal('Silakan pilih tema atau tulis tema custom terlebih dahulu.');
+                    return;
                 }
+
+                const originalBtnHTML = generateBtn.innerHTML;
+                generateBtn.disabled = true;
+                generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Membuat Foto Keluarga...';
+                generatedImages = [];
+                currentTheme = finalTheme;
+
+                const parts = susunPartsKeluarga(finalTheme, uploadedFiles);
 
                 const payload = {
                     contents: [{ parts }],
@@ -6214,12 +6241,7 @@ The result MUST fool even professional photographers - it should be IMPOSSIBLE t
 
             try {
                 const uploadedFiles = photos.map((p, i) => ({ base64: p, mimeType: photoMimeTypes[i] })).filter(f => f.base64);
-                const promptText = `PENTING: Buat foto keluarga yang sangat realistis dan fotorealistis. Gabungkan semua orang dari semua foto yang diunggah ke dalam satu adegan yang kohesif. Pastikan semua wajah terlihat jelas dan menyerupai orang di foto aslinya. Tema foto adalah: '${currentTheme}'. Gunakan pencahayaan sinematik dan komposisi profesional.`;
-
-                const parts = [{ text: promptText }];
-                uploadedFiles.forEach(file => {
-                    parts.push({ inlineData: { mimeType: file.mimeType, data: file.base64 } });
-                });
+                const parts = susunPartsKeluarga(currentTheme, uploadedFiles);
 
                 const payload = {
                     contents: [{ parts }],
@@ -12240,7 +12262,7 @@ Create a professional faceless personal branding VERTICAL cover photo (9:16) tha
                     reader.readAsDataURL(processedFile);
                 } catch (error) {
                     console.error('Error processing photo:', error);
-                    showError('Failed to process image. Please try another file.');
+                    showError(window.tr3('Foto gagal diproses. Coba foto lain.', 'Failed to process image. Please try another file.', 'Foto gagal diproses. Cuba foto lain.'));
                 }
             });
         }
@@ -12272,7 +12294,7 @@ Create a professional faceless personal branding VERTICAL cover photo (9:16) tha
         if (generateBtn) {
             generateBtn.addEventListener('click', async () => {
                 if (!photoBase64) {
-                    showError('Please upload a photo first.');
+                    showError(window.tr3('Unggah foto dulu ya.', 'Please upload a photo first.', 'Muat naik foto dahulu.'));
                     return;
                 }
 
@@ -12286,7 +12308,7 @@ Create a professional faceless personal branding VERTICAL cover photo (9:16) tha
                 resultsGrid.innerHTML = '';
                 errorMessage.classList.add('hidden');
                 progressBar.style.width = '0%';
-                progressText.textContent = `0/${selectedCount} completed`;
+                progressText.textContent = window.tr3(`0/${selectedCount} selesai`, `0/${selectedCount} completed`, `0/${selectedCount} siap`);
 
                 const MAX_ATTEMPTS = 3;
                 let attempts = 0;
@@ -12294,7 +12316,7 @@ Create a professional faceless personal branding VERTICAL cover photo (9:16) tha
 
                 while (attempts < MAX_ATTEMPTS && successCount === 0) {
                     attempts++;
-                    loadingText.textContent = `Restoring photo (attempt ${attempts})...`;
+                    loadingText.textContent = window.tr3(`Memperbaiki foto (percobaan ${attempts})...`, `Restoring photo (attempt ${attempts})...`, `Membaiki foto (percubaan ${attempts})...`);
                     generatedImages = new Array(selectedCount).fill(null);
 
                     resultsGrid.innerHTML = '';
@@ -12327,7 +12349,7 @@ Create a professional faceless personal branding VERTICAL cover photo (9:16) tha
                 });
                 const validPrCount = generatedImages.filter(Boolean).length;
                 progressBar.style.width = '100%';
-                progressText.textContent = `${validPrCount}/${selectedCount} completed`;
+                progressText.textContent = window.tr3(`${validPrCount}/${selectedCount} selesai`, `${validPrCount}/${selectedCount} completed`, `${validPrCount}/${selectedCount} siap`);
                 loading.classList.add('hidden');
                 resultsHeader.classList.remove('hidden');
                 resultsGrid.classList.remove('hidden');
@@ -23979,14 +24001,14 @@ Style: ultra-realistic, 8K, fitness lifestyle photography, dramatic gym lighting
                 const themeDesc = temaUntukJenis(themeDescriptions[selectedTheme] || 'beautiful Eid greeting card with Islamic ornaments', selectedOccasion);
                 const familyStr = familyName ? ` Family name displayed on card: "${familyName}".` : '';
                 const faceRef = uploadedImages.length > 0
-                    ? ' Transform the face(s) in the scene into the faces from the uploaded reference photo(s). Use the facial features, skin tone, face shape, nose shape, lips, eyes, eyebrows, and expressions from the reference face image(s) uploaded. Maintain realistic skin texture, natural pores, sharp facial details, and a photorealistic look.'
+                    ? ' Every person keeps their own face from the uploaded reference photo(s): facial features, skin tone, face shape, nose shape, lips, eyes, eyebrows, and expressions. Maintain realistic skin texture, natural pores, sharp facial details, and a photorealistic look.'
                     : '';
 
                 const prompt = `Create a beautiful photorealistic ${jenis.nama} greeting card image.
 
 THEME: ${themeDesc}
 
-${uploadedImages.length > 0 ? 'Show a photorealistic portrait of a Muslim family or couple dressed elegantly in ' + jenis.busana + ', posed warmly and joyfully in front of the themed backdrop.' + faceRef : 'Show a beautiful visual greeting card scene with photorealistic themed backdrop and decorations, without any people.'}
+${uploadedImages.length > 0 ? 'Show a photorealistic portrait of EVERY person from the uploaded reference photo(s) together, dressed elegantly in ' + jenis.busana + ', posed warmly and joyfully in front of the themed backdrop.' + faceRef + '\n\n' + window.__aturanJumlahOrang(uploadedImages.length) : 'Show a beautiful visual greeting card scene with photorealistic themed backdrop and decorations, without any people.'}
 
 GREETING TEXT (must be displayed prominently and clearly readable on the card): "${greeting}"${familyStr}
 YEAR ON CARD: ${jenis.tahun}
@@ -37091,7 +37113,7 @@ The final result must be a high-quality professional headshot suitable for Linke
                 if (file.type === 'image/heic' || file.name.toLowerCase().endsWith('.heic')) {
                     const heic2any = window.heic2any;
                     if (heic2any) {
-                        showError('Converting HEIC image...');
+                        showError(window.tr3('Mengubah format foto HEIC...', 'Converting HEIC image...', 'Menukar format foto HEIC...'));
                         const convertedBlob = await heic2any({
                             blob: file,
                             toType: 'image/jpeg',
@@ -37104,7 +37126,7 @@ The final result must be a high-quality professional headshot suitable for Linke
                         );
                         hideError();
                     } else {
-                        showError('HEIC format not supported. Please use JPG or PNG.');
+                        showError(window.tr3('Format HEIC tidak didukung. Pakai JPG atau PNG.', 'HEIC format not supported. Please use JPG or PNG.', 'Format HEIC tidak disokong. Guna JPG atau PNG.'));
                         return;
                     }
                 }

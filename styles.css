@@ -1060,6 +1060,9 @@
         #content-voice-over #vo-voice-list {
             -webkit-overflow-scrolling: touch;
         }
+        @media (max-width: 767px) {
+            #content-voice-over #vo-voice-list { max-height: none; overflow: visible; }
+        }
         #content-voice-over .history-btn {
             -webkit-tap-highlight-color: transparent;
             user-select: none;
